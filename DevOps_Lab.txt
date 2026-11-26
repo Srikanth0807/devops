@@ -1,0 +1,1634 @@
+DEVOPS LAB EXAM
+ 28 Experiments | Theory, procedures and programs
+ Based on ALL EXPS.pdf and Adobe.pdf. Each command or program appears directly after the
+ relevant procedure step. All examples retain the larger black serif text and text-only expected
+ results.
+ Contents
+ 01. Event registration form with basic and additional fields
+ 02. Simple Jenkins pipeline
+ 03. Workspace file handling pipeline
+ 04. Source Code Management on GitHub
+ 05. Parameterized Jenkins pipeline
+ 06. GitHub Profile README
+ 07. Scheduled Jenkins pipeline
+ 08. Code Snippet Library repository
+ 09. Multi-stage Jenkins pipeline
+ 10. Git Branching Story Project - A Tale in Branches
+ 11. File creation and copying using Freestyle
+ 12. Continuous Integration and Continuous Development using Jenkins
+ 13. Hello World Freestyle and workspace variables
+ 14. Parameterized Freestyle project
+ 15. Scheduled Freestyle project
+ 16. Install and set up Jenkins
+ 17. Docker commands for container management
+ 18. Simple containerized application using Docker
+ 19. Run a Python file using Docker
+ 20. Run a Java file using Docker
+ 21. Parameterized constructor in Java using Docker
+ 22. Palindrome program in Java using Docker
+ 23. Single inheritance in Java using Docker
+ 24. Integrate Kubernetes with Docker
+ 25. Automate container execution using Kubernetes
+ 26. Download and install Selenium
+ 27. JavaScript program and testing using Selenium
+ 28. Test cases for a containerized application using Selenium
+
+ Experiment 01 | Event registration form with basic and
+ additional fields
+ Aim
+ To demonstrate event registration form with basic and additional fields.
+ Theory
+ HTML creates input fields, radio buttons, a dropdown and a checkbox. The required and pattern
+ attributes validate input. JavaScript displays a success message without reloading the page. This
+ is a front-end demonstration, not a database application.
+ Procedure and Commands
+ Step 1: Open VS Code or Notepad.
+ Step 2: Create a file named EventRegistrationForm.html.
+ Step 3: Write the HTML head and the simple CSS for the registration form.
+  <!DOCTYPE html>
+  <html>
+  <head>
+  <title>Event Registration Form</title>
+
+  <style>
+  body { font-family: Arial; background: #f2f2f2; }
+  form { width: 350px; margin: auto; padding: 20px;
+       background: white; border-radius: 8px; }
+  h2 { text-align: center; }
+  button { background: blue; color: white; padding: 8px; }
+  #successmsg { color: green; }
+  </style>
+  </head>
+
+ Step 4: Continue in the same file. Write the form with basic and additional input fields.
+  <body>
+  <h2>Event Registration</h2>
+  <form id="regForm" onsubmit="register(event)">
+   First Name: <input id="firstName" required><br><br>
+   Last Name: <input id="lastName" required><br><br>
+
+   Email: <input type="email" id="email" required><br><br>
+   Phone: <input id="phNo" pattern="[0-9]{10}" required><br><br>
+
+DEVOPS  LABEXAM
+DEVOPS LAB  EXAM   | PROCEDURE
+                | PROCEDURE ANDAND COMMANDS
+                               COMMANDS                                                         2 2
+
+   DOB: <input type="date" id="dob" required><br><br>
+   Gender: <input type="radio" name="gender" required>Male
+   <input type="radio" name="gender">Female<br><br>
+
+   Address: <textarea id="address" required></textarea><br><br>
+   Branch: <select id="branch">
+      <option>CSE</option><option>ECE</option>
+      <option>IT</option><option>EEE</option>
+   </select><br><br>
+
+   <input type="checkbox" id="terms" required>Accept terms<br><br>
+
+   <button type="submit">Register</button>
+   <button type="reset">Reset</button>
+
+   <p id="successmsg" hidden>Thank You For Registering :)</p>
+  </form>
+
+ Step 5: Below the form, write the named JavaScript function register(event) and close the
+ HTML document.
+  <script>
+  function register(event) {
+      event.preventDefault();
+      document.getElementById("regForm").reset();
+      document.getElementById("successmsg").hidden = false;
+  }
+  </script>
+  </body>
+  </html>
+
+ Step 6: Save the file with the .html extension.
+ Step 7: Open the saved file in a web browser.
+ Step 8: Enter the required details and click Register.
+ Step 9: Verify the success message; use Reset to clear the fields.
+ Expected Result
+ A valid submission displays Thank You For Registering :). Invalid or incomplete input is
+ rejected.
+ Reference: ALL EXPS pp. 1-4; Adobe pp. 3-12
+
+ Step 7: Open the saved file in a web browser.
+ Step 8: Enter the required details and click Register.
+ Step 9: Verify the success message; use Reset to clear the fields.
+ Expected Result
+ A valid submission displays Thank You For Registering :). Invalid or incomplete input is
+ rejected.
+ Reference: ALL EXPS pp. 1-4; Adobe pp. 3-12
+
+ Experiment 02 | Simple Jenkins pipeline
+ Aim
+ To demonstrate simple Jenkins pipeline.
+ Theory
+ A pipeline is a set of automated steps defined as code. Declarative pipelines use pipeline, agent,
+ stages, stage and steps. The echo step prints a message.
+ Procedure and Commands
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click New Item on the Jenkins dashboard.
+ Step 3: Enter a suitable name for the job.
+ Step 4: Select Pipeline and click OK.
+ Step 5: Scroll down to the Pipeline section.
+ Step 6: Select Pipeline script in the Definition dropdown.
+ Step 7: Enter the following pipeline script in the Script box.
+  pipeline {
+    agent any
+    stages {
+       stage('Hello') {
+          steps {
+             echo 'Hello, Jenkins!'
+          }
+       }
+    }
+  }
+ Step 8: Click Save and then click Build Now.
+ Step 9: Click the build number in Build History.
+ Step 10: Open Console Output and verify the result.
+ Expected Result
+ Hello, Jenkins!; Finished: SUCCESS
+ Reference: Adobe p. 41
+
+ Experiment 03 | Workspace file handling pipeline
+ Aim
+ To demonstrate workspace file handling pipeline.
+ Theory
+ A workspace is the directory where Jenkins performs a build. writeFile creates a file and
+ readFile reads its contents. archiveArtifacts preserves the file with the build.
+ Procedure and Commands
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click New Item on the Jenkins dashboard.
+ Step 3: Enter a suitable name for the job.
+ Step 4: Select Pipeline and click OK.
+ Step 5: Scroll down to the Pipeline section.
+ Step 6: Select Pipeline script in the Definition dropdown.
+ Step 7: Enter the following pipeline script in the Script box.
+  pipeline {
+    agent any
+    stages {
+       stage('Create File') {
+          steps {
+             writeFile file: 'pipeline.txt',
+                   text: 'Created by Jenkins Pipeline'
+          }
+       }
+       stage('Read File') {
+          steps {
+             echo readFile('pipeline.txt')
+             archiveArtifacts artifacts: 'pipeline.txt'
+          }
+       }
+    }
+  }
+ Step 8: Click Save and then click Build Now.
+ Step 9: Click the build number in Build History.
+ Step 10: Open Console Output and verify the result; check Artifacts for pipeline.txt.
+ Expected Result
+ pipeline.txt is created, printed and archived.
+ Reference: Adobe pp. 43-44
+
+DEVOPS  LABEXAM
+DEVOPS LAB  EXAM   | PROCEDURE
+                | PROCEDURE ANDAND COMMANDS
+                               COMMANDS                                                      5 5
+
+ Experiment 04 | Source Code Management on GitHub
+ Aim
+ To demonstrate Source Code Management on GitHub.
+ Theory
+ Git is a distributed version control system that tracks changes in source code. GitHub hosts Git
+ repositories. Branches allow independent modifications and merging combines them.
+ Procedure and Commands
+ Step 1: Sign in to GitHub and click New repository.
+ Step 2: Enter the repository name as event-registration.
+ Step 3: Set the repository visibility to Public.
+ Step 4: Do not select Add a README file.
+ Step 5: Click Create repository.
+ Step 6: Locate the project folder containing EventRegistrationForm.html.
+ Step 7: Open Git Bash in the project folder.
+ Step 8: Configure your Git username and email.
+  git config --global user.name "Your Name"
+  git config --global user.email "you@example.com"
+
+ Step 9: Initialize the local Git repository.
+  git init
+
+ Step 10: Add the files to the staging area and commit the changes.
+  git add EventRegistrationForm.html
+  git commit -m "Initial registration form"
+
+ Step 11: Rename the branch to main.
+  git branch -M main
+
+ Step 12: Add the remote repository URL (replace USER with your GitHub username).
+  git remote add origin https://github.com/USER/event-registration.git
+
+ Step 13: Push the main branch to GitHub.
+  git push -u origin main
+
+ Step 14: Create a new branch.
+  git branch alternate
+
+ Step 15: Switch to the new branch.
+  git switch alternate
+
+ Step 16: Open the HTML file for editing.
+  nano EventRegistrationForm.html
+
+ Step 17: Add an alternate phone number field before the Register button and save the file.
+  <label>Alternate Phone Number</label>
+  <input type="tel" pattern="[0-9]{10}">
+
+ Step 18: Add the files to the staging area and commit the changes.
+  git add EventRegistrationForm.html
+  git commit -m "Extra Field Added"
+
+ Step 19: Switch to the main branch.
+  git switch main
+
+ Step 20: Merge the changes into the main branch.
+  git merge alternate
+
+ Step 21: Push the main branch to GitHub.
+  git push origin main
+
+ Step 22: Check the commit history and repository status.
+  git log --oneline
+  git status
+
+ Step 23: Open the repository on GitHub and verify the uploaded files.
+ Expected Result
+ The main branch contains the updated registration form on GitHub.
+ Reference: ALL EXPS pp. 6-12; Adobe pp. 13-22
+
+ Experiment 05 | Parameterized Jenkins pipeline
+ Aim
+ To demonstrate parameterized Jenkins pipeline.
+ Theory
+ Parameters allow users to supply values before running a build. The parameters block defines
+ inputs and params.NAME accesses the selected value.
+ Procedure and Commands
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click New Item on the Jenkins dashboard.
+ Step 3: Enter a suitable name for the job.
+ Step 4: Select Pipeline and click OK.
+ Step 5: Scroll down to the Pipeline section.
+ Step 6: Select Pipeline script in the Definition dropdown.
+ Step 7: Enter the following pipeline script in the Script box.
+  pipeline {
+    agent any
+    parameters {
+       string(name: 'USERNAME', defaultValue: 'Student',
+            description: 'Enter your name')
+    }
+    stages {
+       stage('Greeting') {
+          steps {
+             echo "Hello, ${params.USERNAME}!"
+          }
+       }
+    }
+  }
+ Step 8: Click Save and then click Build Now once to register the parameter.
+ Step 9: Click Build with Parameters.
+ Step 10: Enter the USERNAME value and click Build.
+ Step 11: Click the build number in Build History.
+ Step 12: Open Console Output and verify the result.
+ Expected Result
+ For USERNAME = Student, the console displays Hello, Student!
+ Reference: Adobe pp. 45-46
+
+DEVOPS  LABEXAM
+DEVOPS LAB  EXAM   | PROCEDURE
+                | PROCEDURE ANDAND COMMANDS
+                               COMMANDS                                                         8 8
+
+ Experiment 06 | GitHub Profile README
+ Aim
+ To demonstrate GitHub Profile README.
+ Theory
+ Markdown is a lightweight markup language used for headings, lists, links and badges. A public
+ repository with the exact same name as the GitHub username displays its README on the
+ profile.
+ Procedure and Commands
+ Step 1: Sign in to GitHub and click New repository.
+ Step 2: Enter the repository name as your GitHub username.
+ Step 3: Set the repository visibility to Public.
+ Step 4: Select Add a README file.
+ Step 5: Click Create repository.
+ Step 6: Open README.md and click the pencil icon to edit it.
+ Step 7: Write the following Markdown code in README.md.
+  # Hi, I am a CSE student
+  ## About Me
+  - Interested in software development and DevOps.
+  - Currently learning Git, Jenkins and Docker.
+  ## Skills
+  - C, Java, Python, HTML and JavaScript
+  - Git, GitHub and Docker
+  ![Python](https://img.shields.io/badge/Python-blue)
+  ## Activity
+  - Building an event registration application.
+  - Practicing data structures and algorithms.
+  ## Connect with me
+  [GitHub](https://github.com/USER)
+
+ Step 8: Replace USER with your GitHub username and preview the README.
+ Step 9: Click Commit changes to save the file.
+ Step 10: Open the repository on GitHub and verify the uploaded files.
+ Step 11: Open your GitHub profile and verify the displayed README.
+ Expected Result
+ The profile displays identity, skills, a badge and activity.
+ Reference: Adobe pp. 29-31
+
+ Experiment 07 | Scheduled Jenkins pipeline
+ Aim
+ To demonstrate scheduled Jenkins pipeline.
+ Theory
+ A scheduled pipeline executes automatically using a cron expression. Jenkins cron uses five
+ fields: minute, hour, day of month, month and day of week. H is a stable hashed value that
+ distributes build load.
+ Procedure and Commands
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click New Item on the Jenkins dashboard.
+ Step 3: Enter a suitable name for the job.
+ Step 4: Select Pipeline and click OK.
+ Step 5: Scroll down to the Pipeline section.
+ Step 6: Select Pipeline script in the Definition dropdown.
+ Step 7: Enter the following pipeline script in the Script box. The cron expression
+ runs it every five minutes.
+  pipeline {
+    agent any
+    triggers {
+       cron('H/5 * * * *')
+    }
+    stages {
+       stage('Scheduled Task') {
+          steps {
+             echo 'Scheduled pipeline executed'
+          }
+       }
+    }
+  }
+ Step 8: Click Save and then click Build Now once to register the trigger.
+ Step 9: Wait for the next scheduled build and click its build number in Build History.
+ Step 10: Open Console Output and verify the result. Do not also enable Build periodically.
+ Expected Result
+ The job runs approximately every five minutes after its trigger is registered.
+ Reference: Adobe pp. 47-48
+
+DEVOPS  LABEXAM
+DEVOPS LAB  EXAM   | PROCEDURE
+                | PROCEDURE ANDAND COMMANDS
+                               COMMANDS                                                         10
+                                                                                               10
+
+ Experiment 08 | Code Snippet Library repository
+ Aim
+ To demonstrate Code Snippet Library repository.
+ Theory
+ A code snippet library stores reusable short programs in a GitHub repository. Separate language
+ folders make the code easy to find. Collaborators can contribute changes through commits and
+ pull requests.
+ Procedure and Commands
+ Step 1: Sign in to GitHub and click New repository.
+ Step 2: Enter the repository name as code-snippets.
+ Step 3: Set the repository visibility to Public.
+ Step 4: Do not select Add a README file.
+ Step 5: Click Create repository.
+ Step 6: Create a new project folder named code-snippets.
+ Step 7: Open Git Bash in the project folder.
+ Step 8: Configure your Git username and email.
+  git config --global user.name "Your Name"
+  git config --global user.email "you@example.com"
+
+ Step 9: Initialize the local Git repository.
+  git init
+
+ Step 10: Create separate folders for C, Java and Python.
+  mkdir c java python
+
+ Step 11: Write the following program and save it as c/hello.c.
+  #include <stdio.h>
+  int main() {
+    printf("Hello World\n");
+    return 0;
+  }
+
+ Step 12: Write the following program and save it as java/HelloWorld.java.
+  class HelloWorld {
+     public static void main(String[] args) {
+       System.out.println("Hello World");
+     }
+  }
+
+ Step 13: Write the following program and save it as python/hello.py.
+   print("Hello
+DEVOPS LAB EXAM | World")
+                  PROCEDURE AND COMMANDS                                                      11
+
+      }
+  }
+
+ Step 13: Write the following program and save it as python/hello.py.
+  print("Hello World")
+
+ Step 14: Add the files to the staging area and commit the changes.
+  git add .
+  git commit -m "Add code snippets"
+
+ Step 15: Rename the branch to main.
+  git branch -M main
+
+ Step 16: Add the remote repository URL (replace USER with your GitHub username).
+  git remote add origin https://github.com/USER/code-snippets.git
+
+ Step 17: Push the main branch to GitHub.
+  git push -u origin main
+
+ Step 18: Check the commit history and repository status.
+  git log --oneline
+  git status
+
+ Step 19: Open the repository on GitHub and verify the uploaded files.
+ Step 20: For collaboration, open Settings > Collaborators > Add people and invite contributors.
+ Expected Result
+ The repository contains reusable C, Java and Python programs.
+ Reference: Adobe pp. 32-34
+
+ Experiment 09 | Multi-stage Jenkins pipeline
+ Aim
+ To demonstrate multi-stage Jenkins pipeline.
+ Theory
+ A multi-stage pipeline divides automation into logical stages such as Build, Test and Deploy.
+ Stages normally execute sequentially, and a failed step prevents later stages from executing.
+ Procedure and Commands
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click New Item on the Jenkins dashboard.
+ Step 3: Enter a suitable name for the job.
+ Step 4: Select Pipeline and click OK.
+ Step 5: Scroll down to the Pipeline section.
+ Step 6: Select Pipeline script in the Definition dropdown.
+ Step 7: Enter the following pipeline script in the Script box.
+   pipeline {
+     agent any
+     stages {
+
+ Step 4: Select Pipeline and click OK.
+ Step 5: Scroll down to the Pipeline section.
+ Step 6: Select Pipeline script in the Definition dropdown.
+ Step 7: Enter the following pipeline script in the Script box.
+  pipeline {
+    agent any
+    stages {
+       stage('Build') {
+          steps {
+             echo 'Building application'
+          }
+       }
+       stage('Test') {
+          steps {
+             echo 'Testing application'
+          }
+       }
+       stage('Deploy') {
+          steps {
+             echo 'Deploying application'
+          }
+       }
+    }
+  }
+ Step 8: Click Save and then click Build Now.
+ Step 9: Click the build number in Build History.
+ Step 10: Open Console Output and verify the result.
+ Expected Result
+ Build, Test and Deploy messages appear in order. This is a stage demonstration, not an actual
+ deployment.
+ Reference: Adobe p. 42
+
+ Experiment 10 | Git Branching Story Project - A Tale in
+ Branches
+
+ Aim
+ To demonstrate Git Branching Story Project - A Tale in Branches.
+ Theory
+ Git branches allow different chapters to be developed independently. Merging combines the
+ branches into main. Separate chapter files prevent conflicts, and the final book.html combines
+ their contents.
+ Procedure and Commands
+ Step 1: Sign in to GitHub and click New repository.
+ Step 2: Enter the repository name as tale-in-branches.
+ Step 3: Set the repository visibility to Public.
+ Step 4: Do not select Add a README file.
+ Step 5: Click Create repository.
+
+ Procedure and Commands
+ Step 1: Sign in to GitHub and click New repository.
+ Step 2: Enter the repository name as tale-in-branches.
+ Step 3: Set the repository visibility to Public.
+ Step 4: Do not select Add a README file.
+ Step 5: Click Create repository.
+ Step 6: Create a new project folder named tale-in-branches.
+ Step 7: Open Git Bash in the project folder.
+ Step 8: Configure your Git username and email.
+  git config --global user.name "Your Name"
+  git config --global user.email "you@example.com"
+
+ Step 9: Initialize the local Git repository.
+  git init
+
+ Step 10: Create the README.md file.
+  echo "# A Tale in Branches" > README.md
+
+ Step 11: Add the files to the staging area and commit the changes.
+  git add README.md
+  git commit -m "Start book"
+
+ Step 12: Rename the branch to main.
+  git branch -M main
+
+ Step 13: Add the remote repository URL (replace USER with your GitHub username).
+  git remote add origin https://github.com/USER/tale-in-branches.git
+
+ Step 14: Push the main branch to GitHub.
+  git push -u origin main
+
+ Step 15: Create a new branch.
+  git branch chapter1
+
+ Step 16: Switch to the new branch.
+  git switch chapter1
+
+ Step 17: Create the HTML file for the chapter.
+  echo '<h2>Chapter 1</h2><p>A journey begins.</p>' > ch1.html
+
+ Step 18: Add the files to the staging area and commit the changes.
+  git add ch1.html
+  git commit -m "Add chapter 1"
+ Step 19: Switch to the main branch.
+
+  echo '<h2>Chapter 1</h2><p>A journey begins.</p>' > ch1.html
+
+ Step 18: Add the files to the staging area and commit the changes.
+  git add ch1.html
+  git commit -m "Add chapter 1"
+
+ Step 19: Switch to the main branch.
+  git switch main
+
+ Step 20: Create a new branch.
+  git branch chapter2
+
+ Step 21: Switch to the new branch.
+  git switch chapter2
+
+ Step 22: Create the HTML file for the chapter.
+  echo '<h2>Chapter 2</h2><p>A friend arrives.</p>' > ch2.html
+
+ Step 23: Add the files to the staging area and commit the changes.
+  git add ch2.html
+  git commit -m "Add chapter 2"
+
+ Step 24: Switch to the main branch.
+  git switch main
+
+ Step 25: Create a new branch.
+  git branch chapter3
+
+ Step 26: Switch to the new branch.
+  git switch chapter3
+
+ Step 27: Create the HTML file for the chapter.
+  echo '<h2>Chapter 3</h2><p>They reach home.</p>' > ch3.html
+
+ Step 28: Add the files to the staging area and commit the changes.
+  git add ch3.html
+  git commit -m "Add chapter 3"
+
+ Step 29: Switch to the main branch.
+  git switch main
+
+ Step 30: Merge the changes into the main branch.
+  git merge chapter1
+  git merge chapter2
+  git merge chapter3
+ Step 31: Combine the three chapter files into book.html.
+
+  git switch main
+
+ Step 30: Merge the changes into the main branch.
+  git merge chapter1
+  git merge chapter2
+  git merge chapter3
+
+ Step 31: Combine the three chapter files into book.html.
+  echo '<!DOCTYPE html><html><body><h1>A Tale in Branches</h1>' > book.html
+  cat ch1.html ch2.html ch3.html >> book.html
+  echo '</body></html>' >> book.html
+
+ Step 32: Add the files to the staging area and commit the changes.
+  git add book.html
+  git commit -m "Create final book"
+
+ Step 33: Push the main branch to GitHub.
+  git push origin main
+
+ Step 34: Check the commit history and repository status.
+  git log --oneline
+  git status
+
+ Step 35: Open the repository on GitHub and verify the uploaded files.
+ Step 36: Check the branch history.
+  git log --oneline --graph --all
+
+ Step 37: Open book.html in a web browser and verify the chapter order.
+ Expected Result
+ Opening book.html displays all three chapters in sequence.
+ Reference: Adobe pp. 35-37; conflict-free adaptation
+
+ Experiment 11 | File creation and copying using Freestyle
+ Aim
+ To demonstrate file creation and copying using Freestyle.
+ Theory
+ A Freestyle project executes configured build steps. Windows batch commands can create, copy
+ and display files in the Jenkins workspace.
+ Procedure and Commands
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click New Item on the Jenkins dashboard.
+ Step 3: Enter a suitable name for the job.
+ Step 4: Select Freestyle project and click OK.
+ Step 5: Go to Build Steps and click Add build step.
+ Step 6: Select Execute Windows batch command.
+ Step 7: Enter the following commands in the Command box.
+
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click New Item on the Jenkins dashboard.
+ Step 3: Enter a suitable name for the job.
+ Step 4: Select Freestyle project and click OK.
+ Step 5: Go to Build Steps and click Add build step.
+ Step 6: Select Execute Windows batch command.
+ Step 7: Enter the following commands in the Command box.
+  echo Hello from Jenkins > original.txt
+  copy /Y original.txt copied.txt
+  type copied.txt
+  dir
+ Step 8: Click Save and then click Build Now.
+ Step 9: Click the build number in Build History.
+ Step 10: Open Console Output and verify the result; check both files in Workspace.
+ Expected Result
+ original.txt and copied.txt are created with the same content.
+ Reference: Adobe pp. 51-53
+
+ Experiment 12 | Continuous Integration and Continuous
+ Development using Jenkins
+ Aim
+ To demonstrate continuous integration and development using Jenkins.
+
+ Theory
+ Continuous Integration (CI) integrates source code changes and runs builds and tests.
+ Continuous delivery/deployment (CD) prepares or deploys tested changes. In this experiment,
+ Jenkins retrieves updated source code through scheduled builds, while GitHub Pages deploys
+ the webpage.
+
+ Procedure and Commands
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click on New Item on the dashboard, enter the item name as RegistrationForm, select
+ Freestyle project and click OK.
+ Step 3:
+DEVOPS   Under
+       LAB EXAMConfigure, goAND
+                | PROCEDURE  to COMMANDS
+                                the General section, enter the description as User Registration 17
+ CI/CD Automation and select the Discard old builds checkbox.
+ Step 4: Under Discard old builds, enter the following details:
+    • Strategy: Log Rotation
+    • Days to keep builds: 2
+    • Max number of builds to keep: 5
+ Step 5: Go to your GitHub account and open the project repository. Click on Code and copy the
+ repository URL.
+ Step 6: Return to Jenkins and go to the Source Code Management section.
+    • Select Git.
+    • Paste the copied URL in the Repository URL field.
+
+    • Days to keep builds: 2
+    • Max number of builds to keep: 5
+ Step 5: Go to your GitHub account and open the project repository. Click on Code and copy the
+ repository URL.
+ Step 6: Return to Jenkins and go to the Source Code Management section.
+    • Select Git.
+    • Paste the copied URL in the Repository URL field.
+    • Enter */main in the Branch Specifier field.
+ Step 7: Under Build Triggers, select Build periodically and enter the following pattern in the
+ Schedule box.
+  *****
+
+ This automatically runs the build every minute.
+ Step 8: Click on Apply and Save. Click Build Now on the left panel of Jenkins. Once the build
+ is completed, open Console Output and verify the result.
+
+ Step 9: Go to your GitHub repository and click on Settings. Under Code and automation,
+ select Pages.
+ Under Build and deployment, select:
+   • Source: Deploy from a branch
+DEVOPS LAB EXAM
+   • Branch:  main| PROCEDURE AND COMMANDS                                                                        18
+
+   • Folder: / (root)
+ Click on Save.
+ Step 10: Once the deployment is completed, click on Visit site to view the deployed
+ registration form.
+ Step 11: Go back to your GitHub repository, open the registration HTML file and click on the
+ pencil icon to edit the file.
+ Step 12: After making the required changes to the HTML file, click on Commit changes to
+ save the modified file.
+ Step 13: Return to the Jenkins dashboard and open the RegistrationForm project. After the next
+ scheduled build is completed, click on Changes in the left panel. It displays a summary of all
+ the changes made to the source code.
+ Result
+ Continuous integration and development using Jenkins and automatic webpage deployment
+ using GitHub Pages were successfully demonstrated.
+ Note: Jenkins performs scheduled builds and GitHub Pages handles deployment. To open the form directly at the site
+ root, save it as index.html in the publishing folder; otherwise open the HTML file at its published path.
+ Reference: User-provided procedure screenshots (Steps 1-13).
+
+ Experiment 13 | Hello World Freestyle and workspace
+ variables
+ Aim
+ To demonstrate Hello World Freestyle and workspace variables.
+ Theory
+ Jenkins provides environment variables such as WORKSPACE (build directory), JOB_NAME
+ (job name) and BUILD_NUMBER (current build number). In Windows batch they are accessed
+ using percent signs.
+ Procedure and Commands
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click New Item on the Jenkins dashboard.
+ Step 3: Enter a suitable name for the job.
+ Step 4: Select Freestyle project and click OK.
+ Step 5: Go to Build Steps and click Add build step.
+ Step 6: Select Execute Windows batch command.
+ Step 7: Enter the following commands in the Command box.
+  echo Hello, Jenkins!
+  echo Workspace: %WORKSPACE%
+  echo Job Name: %JOB_NAME%
+  echo Build Number: %BUILD_NUMBER%
+ Step 8: Click Save and then click Build Now.
+ Step 9: Click the build number in Build History.
+ Step 10: Open Console Output and verify the result.
+ Expected Result
+ The console displays the greeting and actual workspace, job name and build number.
+ Reference: Adobe pp. 49-51
+
+ Experiment 14 | Parameterized Freestyle project
+ Aim
+ To demonstrate parameterized Freestyle project.
+ Theory
+ A parameterized Freestyle project accepts user input before executing a build. Jenkins exposes
+ parameters as environment variables.
+ Procedure and Commands
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click New Item on the Jenkins dashboard.
+ Step 3: Enter a suitable name for the job.
+ Step 4: Select Freestyle project and click OK.
+ Step 5: Go to General and select This project is parameterized.
+ Step 6: Click Add Parameter and select String Parameter.
+
+ Step 3: Enter a suitable name for the job.
+ Step 4: Select Freestyle project and click OK.
+ Step 5: Go to General and select This project is parameterized.
+ Step 6: Click Add Parameter and select String Parameter.
+ Step 7: Enter Name as USERNAME, Default Value as Student and a short description.
+  Name: USERNAME
+  Default Value: Student
+  Description: Enter your name
+ Step 8: Go to Build Steps and click Add build step.
+ Step 9: Select Execute Windows batch command.
+ Step 10: Enter the following commands in the Command box.
+  echo Hello, %USERNAME%!
+ Step 11: Click Save.
+ Step 12: Click Build with Parameters, enter the USERNAME value and click Build.
+ Step 13: Click the build number in Build History.
+ Step 14: Open Console Output and verify the result.
+ Expected Result
+ The console displays a greeting with the entered username.
+ Reference: Adobe pp. 54-55
+
+ Experiment 15 | Scheduled Freestyle project
+ Aim
+ To demonstrate scheduled Freestyle project.
+ Theory
+ A scheduled job starts automatically based on its cron expression. Build periodically runs the
+ job whether or not source code changed.
+ Procedure and Commands
+ Step 1: Open the Jenkins dashboard in a web browser using http://localhost:8080.
+ Step 2: Click New Item on the Jenkins dashboard.
+ Step 3:
+DEVOPS   Enter
+       LAB EXAMa suitable name
+                 | PROCEDURE   forCOMMANDS
+                             AND    the job.                                                      21
+
+ Step 4: Select Freestyle project and click OK.
+ Step 5: Go to Build Triggers, select Build periodically and enter H/5 * * * *.
+  H/5 * * * *
+ Step 6: Go to Build Steps and click Add build step.
+ Step 7: Select Execute Windows batch command.
+ Step 8: Enter the following commands in the Command box.
+  echo Scheduled Freestyle build executed
+  echo Date: %DATE%
+  echo Time: %TIME%
+ Step 9: Click Save and wait for the scheduled build to appear in Build History.
+ Step 10: Click the build number in Build History. Open Console Output and verify the result.
+ Expected Result
+
+  echo Scheduled Freestyle build executed
+  echo Date: %DATE%
+  echo Time: %TIME%
+ Step 9: Click Save and wait for the scheduled build to appear in Build History.
+ Step 10: Click the build number in Build History. Open Console Output and verify the result.
+ Expected Result
+ The job runs automatically approximately every five minutes and displays the execution date
+ and time.
+ Reference: Adobe pp. 55-56
+
+ Experiment 16 | Install and set up Jenkins
+ Aim
+ To install and set up Jenkins.
+ Theory
+ Jenkins is an open-source automation server used for building, testing and delivering software.
+ It requires a compatible Java runtime. The manuals demonstrate installation using Windows
+ MSI.
+ Procedure and Commands
+ Step 1: Install a compatible JDK (Java 21 for the referenced setup).
+ Step 2: Open Command Prompt and execute java -version.
+  java -version
+ Step 3: Open https://www.jenkins.io/download/ in a web browser.
+ Step 4: Download the Jenkins Windows MSI installer.
+ Step 5: Run the downloaded MSI file and click Next.
+ Step 6: Select the installation folder and click Next.
+ Step 7: Choose a suitable Windows service account.
+ Step 8: Enter port 8080 (or another available port) and test the port.
+ Step 9: Select the Java home directory.
+ Step 10: Choose the required installation features.
+ Step 11: Click Install and complete the installation.
+ Step 12: Click Finish to close the installation wizard.
+ Step 13: Open http://localhost:8080 in a web browser.
+  http://localhost:8080
+ Step 14: Copy the initial administrator password from the path displayed on the unlock screen.
+ Step 15: Paste the password and click Continue.
+ Step 16: Select Install suggested plugins and complete plugin installation.
+ Step 17: Create the first admin user, confirm the Jenkins URL and click Save and Finish.
+ Step 18: Click Start using Jenkins and explore New Item, Manage Jenkins and Build History.
+ Expected Result
+ The Jenkins dashboard opens and jobs can be created.
+ Reference: ALL EXPS pp. 13-19; Adobe pp. 23-28
+
+ Experiment 17 | Docker commands for container management
+ Aim
+ To demonstrate docker commands for container management.
+ Theory
+ Docker packages applications and dependencies as images. A container is a running or stopped
+ instance of an image. Docker Hub stores images. Docker Desktop must be running before
+ executing commands.
+ Procedure and Commands
+ Step 1: Install Docker Desktop and start it in Linux container mode.
+ Step 2: Open PowerShell or Terminal.
+ Step 3: Run docker version and docker info to check the installation.
+  docker version
+  docker info
+ Step 4: Optionally log in to Docker Hub and search for the nginx image.
+  docker login
+  docker search nginx
+ Step 5: Pull the nginx image using docker pull nginx.
+  docker pull nginx
+ Step 6: List and inspect the downloaded image.
+  docker images
+  docker inspect nginx
+ Step 7: Create a container named web using the nginx image.
+  docker create --name web nginx
+
+ Step 8: Start the container and list running and stopped containers.
+  docker start web
+  docker ps
+  docker ps -a
+ Step 9: Check the container logs and execute a command inside it.
+  docker logs web
+  docker exec web ls
+ Step 10: Stop and remove the web container.
+  docker stop web
+  docker rm web
+ Step 11: Run a second container with port mapping, then stop and remove it.
+  docker run -d --name web2 -p 8082:80 nginx
+  docker stop web2
+  docker rm web2
+
+ Step 12: Remove the unused nginx image and run hello-world to verify Docker.
+
+  docker stop web
+  docker rm web
+ Step 11: Run a second container with port mapping, then stop and remove it.
+  docker run -d --name web2 -p 8082:80 nginx
+  docker stop web2
+  docker rm web2
+ Step 12: Remove the unused nginx image and run hello-world to verify Docker.
+  docker rmi nginx
+  docker run --rm hello-world
+
+ Expected Result
+ Docker images and containers are created, inspected, started, stopped and removed.
+ Reference: ALL EXPS pp. 25-31; Adobe pp. 66-69
+
+ Experiment 18 | Simple containerized application using Docker
+ Aim
+ To demonstrate simple containerized application using Docker.
+ Theory
+ A Dockerfile contains instructions to build an image. Nginx is a web server that can serve static
+ HTML. Port mapping connects a host port to the container port.
+ Procedure and Commands
+ Step 1: Create a new project folder for the application.
+ Step 2: Copy EventRegistrationForm.html from Experiment 1 into the folder.
+ Step 3: Create a file named Dockerfile without an extension using Notepad.
+  ­ Open Notepad and write the Dockerfile code.
+  FROM nginx:alpine
+  COPY EventRegistrationForm.html /usr/share/nginx/html/index.html
+  EXPOSE 80
+  ­ Click on File > Save As.
+  ­ Select the folder containing your program file.
+  ­ Enter the File name as Dockerfile without any extension.
+  ­ Select Save as type as All Files (*.*).
+  ­ Click on Save.
+ Note: Save the file as Dockerfile, not Dockerfile.txt.
+ Step 4: Verify that the Dockerfile is saved in the program folder.
+ Step 5: Start Docker Desktop.
+ Step 6: Open a terminal in the project folder.
+ Step 7: Execute the docker build command to create the image.
+  docker build -t my-web-app .
+ Step 8: Execute the docker run command to start the container with port mapping.
+  docker run -d --name event-app -p 8082:80 my-web-app
+ Step 9: Run docker ps and open http://localhost:8082/ to verify the registration form.
+  docker ps
+
+ Step 7: Execute the docker build command to create the image.
+  docker build -t my-web-app .
+ Step 8: Execute the docker run command to start the container with port mapping.
+  docker run -d --name event-app -p 8082:80 my-web-app
+ Step 9: Run docker ps and open http://localhost:8082/ to verify the registration form.
+  docker ps
+ Step 10: Stop and remove the container when finished.
+  docker stop event-app
+  docker rm event-app
+
+ Expected Result
+ The event registration form is displayed through the Nginx container.
+ Reference: ALL EXPS pp. 32-33; Adobe pp. 70-71; corrected container port
+
+ Experiment 19 | Run a Python file using Docker
+ Aim
+DEVOPS
+ To runLAB EXAM | file
+        a Python  PROCEDURE   AND COMMANDS
+                       using Docker.                                                         26
+
+ Theory
+ The official Python image provides the Python interpreter. COPY places source code in the
+ container, WORKDIR sets the working directory and CMD specifies the default command.
+ Procedure and Commands
+ Step 1: Create a new project folder for the application.
+ Step 2: Create a file named hello.py in the project folder.
+ Step 3: Enter the following program in the created file and save it.
+  print("Hello World!")
+ Step 4: Create a file named Dockerfile without an extension using Notepad.
+  ­ Open Notepad and write the Dockerfile code.
+  FROM python:3.11-slim
+  WORKDIR /app
+  COPY hello.py .
+  CMD ["python", "hello.py"]
+  ­ Click on File > Save As.
+  ­ Select the folder containing your program file.
+  ­ Enter the File name as Dockerfile without any extension.
+  ­ Select Save as type as All Files (*.*).
+  ­ Click on Save.
+ Note: Save the file as Dockerfile, not Dockerfile.txt.
+ Step 5: Verify that the Dockerfile is saved in the program folder.
+ Step 6: Start Docker Desktop.
+ Step 7: Open a terminal in the project folder.
+ Step 8: Execute the docker build command to create the image.
+  docker build -t hello-python .
+ Step 9: Execute the docker run command to start the container and run the program.
+
+ Step 5: Verify that the Dockerfile is saved in the program folder.
+ Step 6: Start Docker Desktop.
+ Step 7: Open a terminal in the project folder.
+ Step 8: Execute the docker build command to create the image.
+  docker build -t hello_python .
+ Step 9: Execute the docker run command to start the container and run the program.
+  docker run --name python_container hello_python
+ Step 10: Verify the program output in the terminal.
+ Expected Result
+ Hello World!
+ Reference: Adobe p. 72
+
+ Experiment 20 | Run a Java file using Docker
+ Aim
+ To run a Java file using Docker.
+ Theory
+
+ Java source code is compiled using javac into bytecode and executed using the Java Virtual
+ Machine. Docker provides a consistent JDK environment.
+ Procedure and Commands
+ Step 1: Create a new project folder for the application.
+ Step 2: Create a file named HelloWorld.java in the project folder.
+ Step 3: Enter the following program in the created file and save it.
+  public class HelloWorld {
+    public static void main(String[] args) {
+      System.out.println("Hello World!");
+    }
+  }
+ Step 4: Create a file named Dockerfile without an extension using Notepad.
+  ­ Open Notepad and write the Dockerfile code.
+  FROM eclipse-temurin:21-jdk
+  WORKDIR /app
+  COPY HelloWorld.java .
+  RUN javac HelloWorld.java
+  CMD ["java", "HelloWorld"]
+  ­ Click on File > Save As.
+  ­ Select the folder containing your program file.
+  ­ Enter the File name as Dockerfile without any extension.
+  ­ Select Save as type as All Files (*.*).
+  ­ Click on Save.
+ Note: Save the file as Dockerfile, not Dockerfile.txt.
+ Step 5: Verify that the Dockerfile is saved in the program folder.
+ Step 6: Start Docker Desktop.
+ Step 7: Open a terminal in the project folder.
+ Step 8: Execute the docker build command to create the image and compile the Java file.
+
+  ­ Select Save as type as All Files (*.*).
+  ­ Click on Save.
+ Note: Save the file as Dockerfile, not Dockerfile.txt.
+ Step 5: Verify that the Dockerfile is saved in the program folder.
+ Step 6: Start Docker Desktop.
+ Step 7: Open a terminal in the project folder.
+ Step 8: Execute the docker build command to create the image and compile the Java file.
+  docker build -t hello_java .
+ Step 9: Execute the docker run command to start the container and run the program.
+  docker run --name java_container hello_java
+ Step 10: Verify the program output in the terminal.
+ Expected Result
+ Hello World!
+ Reference: Adobe pp. 80-82; basic Java adaptation
+
+ Experiment 21 | Parameterized constructor in Java using
+
+ Docker
+ Aim
+ To demonstrate parameterized constructor in Java using Docker.
+ Theory
+ A parameterized constructor initializes an object using values supplied as arguments. It has the
+ same name as its class and no return type.
+ Procedure and Commands
+ Step 1: Create a new project folder for the application.
+ Step 2: Create a file named Student.java in the project folder.
+ Step 3: Enter the following program in the created file and save it.
+  public class Student {
+    String name;
+    int age;
+    Student(String name, int age) {
+      this.name = name;
+      this.age = age;
+    }
+    void display() {
+      System.out.println(name + " " + age);
+    }
+    public static void main(String[] args) {
+      Student s = new Student("Student", 20);
+      s.display();
+    }
+  }
+
+ Step 4: Create a file named Dockerfile without an extension using Notepad.
+  ­ Open Notepad and write the Dockerfile code.
+  FROM eclipse-temurin:21-jdk
+  WORKDIR /app
+  COPY Student.java .
+  RUN javac Student.java
+  CMD ["java", "Student"]
+  ­ Click on File > Save As.
+  ­ Select the folder containing your program file.
+  ­ Enter the File name as Dockerfile without any extension.
+  ­ Select Save as type as All Files (*.*).
+  ­ Click on Save.
+ Note: Save the file as Dockerfile, not Dockerfile.txt.
+ Step 5: Verify that the Dockerfile is saved in the program folder.
+ Step 6: Start Docker Desktop.
+ Step 7: Open a terminal in the project folder.
+ Step 8: Execute the docker build command to create the image and compile the Java file.
+  docker build -t constructor-app .
+ Step 9: Execute the docker run command to start the container and run the program.
+  docker run --name constructor_container constructor-app
+ Step 10: Verify the program output in the terminal.
+ Expected Result
+ Student 20
+ Reference: Adobe p. 80; simplified Java example
+
+ Experiment 22 | Palindrome program in Java using Docker
+ Aim
+ To demonstrate palindrome program in Java using Docker.
+ Theory
+ A palindrome reads the same forward and backward. The program reverses a number using
+ remainder and division and compares it with the original number.
+ Procedure and Commands
+ Step 1: Create a new project folder for the application.
+ Step 2: Create a file named Palindrome.java in the project folder.
+ Step 3: Enter the following program in the created file and save it.
+  public class Palindrome {
+    public static void main(String[] args) {
+       int n = 121, original = n, rev = 0;
+       while (n > 0) {
+          rev = rev * 10 + n % 10;
+          n = n / 10;
+
+ Step 1: Create a new project folder for the application.
+ Step 2: Create a file named Palindrome.java in the project folder.
+ Step 3: Enter the following program in the created file and save it.
+  public class Palindrome {
+    public static void main(String[] args) {
+      int n = 121, original = n, rev = 0;
+      while (n > 0) {
+          rev = rev * 10 + n % 10;
+          n = n / 10;
+      }
+      if (original == rev)
+          System.out.println("Palindrome");
+      else
+          System.out.println("Not Palindrome");
+    }
+  }
+
+ Step 4: Create a file named Dockerfile without an extension using Notepad.
+  ­ Open Notepad and write the Dockerfile code.
+  FROM eclipse-temurin:21-jdk
+  WORKDIR /app
+  COPY Palindrome.java .
+  RUN javac Palindrome.java
+  CMD ["java", "Palindrome"]
+  ­ Click on File > Save As.
+  ­ Select the folder containing your program file.
+  ­ Enter the File name as Dockerfile without any extension.
+  ­ Select Save as type as All Files (*.*).
+  ­ Click on Save.
+ Note: Save the file as Dockerfile, not Dockerfile.txt.
+ Step 5: Verify that the Dockerfile is saved in the program folder.
+ Step 6: Start Docker Desktop.
+ Step 7: Open a terminal in the project folder.
+ Step 8: Execute the docker build command to create the image and compile the Java file.
+  docker build -t palindrome-app .
+ Step 9: Execute the docker run command to start the container and run the program.
+
+  docker run --name palindrome_container palindrome-app
+ Step 10: Verify the program output in the terminal.
+ Expected Result
+ Palindrome
+ Reference: Adobe p. 82; simplified Java example
+
+ Experiment 23 | Single inheritance in Java using Docker
+ Aim
+ To demonstrate single inheritance in Java using Docker.
+ Theory
+ Single inheritance allows one child class to inherit properties and methods from one parent class
+ using the extends keyword. It promotes code reuse.
+ Procedure and Commands
+ Step 1: Create a new project folder for the application.
+ Step 2: Create a file named Main.java in the project folder.
+ Step 3: Enter the following program in the created file and save it.
+  class Animal {
+     void eat() {
+       System.out.println("Animal eats");
+     }
+  }
+  class Dog extends Animal {
+     void bark() {
+       System.out.println("Dog barks");
+     }
+  }
+  public class Main {
+     public static void main(String[] args) {
+       Dog d = new Dog();
+       d.eat();
+       d.bark();
+     }
+  }
+
+ Step 4: Create a file named Dockerfile without an extension using Notepad.
+  ­ Open Notepad and write the Dockerfile code.
+  FROM eclipse-temurin:21-jdk
+  WORKDIR /app
+  COPY Main.java .
+  RUN javac Main.java
+  CMD ["java", "Main"]
+  ­ Click on File > Save As.
+  ­ Select the folder containing your program file.
+  ­ Enter the File name as Dockerfile without any extension.
+  ­ Select Save as type as All Files (*.*).
+  ­ Click on Save.
+ Note: Save the file as Dockerfile, not Dockerfile.txt.
+ Step 5: Verify that the Dockerfile is saved in the program folder.
+ Step 6: Start Docker Desktop.
+ Step 7: Open a terminal in the project folder.
+DEVOPS LAB
+ Step 8:   EXAM | the
+         Execute   PROCEDURE
+                      docker AND
+                             buildCOMMANDS
+                                   command to create the image and compile the Java file.       33
+
+  ­ Select Save as type as All Files (*.*).
+  ­ Click on Save.
+ Note: Save the file as Dockerfile, not Dockerfile.txt.
+ Step 5: Verify that the Dockerfile is saved in the program folder.
+ Step 6: Start Docker Desktop.
+ Step 7: Open a terminal in the project folder.
+ Step 8: Execute the docker build command to create the image and compile the Java file.
+  docker build -t inheritance-app .
+ Step 9: Execute the docker run command to start the container and run the program.
+  docker run --name inheritance_container inheritance-app
+ Step 10: Verify the program output in the terminal.
+ Expected Result
+ Animal eats; Dog barks.
+ Reference: Adobe p. 81; simplified Java example
+
+ Experiment 24 | Integrate Kubernetes with Docker
+ Aim
+ To integrate Kubernetes with Docker.
+ Theory
+ Kubernetes is a container orchestration platform used to automatically deploy, manage and scale
+ containerized applications. It increases or decreases the number of running containers based on
+ demand and automatically replaces failed containers.
+ Docker is used to create images of applications, while Kubernetes is used to run and manage the
+ containers created from those images.
+ Procedure and Commands
+ Step 1: Open Docker Desktop.
+ Step 2: Select Kubernetes from the side panel.
+ Step 3: Click on Create Cluster.
+ Step 4: Click on Create without changing the default settings.
+ Step 5: Wait until Kubernetes is successfully installed.
+ Step 6: Open Command Prompt and execute the following command to verify Kubernetes.
+  kubectl get nodes
+ Step 7: Check the installed Docker version.
+  docker ­­version
+ Step 8: Check the installed Kubernetes client version.
+  kubectl version ­­client
+ Step 9: Check the status of Kubernetes system pods.
+  kubectl get pods ­A
+ Output
+ kubectl get nodes ­ Displays all nodes in the Kubernetes cluster, their status and roles.
+ docker ­­version ­ Displays the installed version of Docker.
+ kubectl version ­­client ­ Displays the installed version of the Kubernetes command­line tool.
+ kubectl get pods ­A ­ Displays all pods in different namespaces along with their status.
+ Result: Thus, Kubernetes was successfully integrated with Docker, and its working
+ status was verified using the above commands.
+ Reference: ALL EXPS p. 34; Adobe pp. 84­85; Steps 7­9: additional checks.
+
+ Experiment 25 | Automate container execution using
+ Kubernetes
+ Aim
+ To automate container execution using Kubernetes.
+ Theory
+ A Kubernetes Deployment maintains the desired number of replicas and replaces failed pods. A
+ Service provides a stable network endpoint for the application. YAML files define the required
+ configuration.
+ Procedure and Commands
+ Step 1: Open Docker Desktop and enable Kubernetes.
+ Step 2: Create a project folder containing the following files:
+ EventRegistrationForm.html, Dockerfile, deployment.yaml and service.yaml.
+ Copy EventRegistrationForm.html from Experiment 1 into the project folder.
+ Dockerfile: Create a file named Dockerfile without an extension using Notepad.
+ Open Notepad and write the Dockerfile code.
+  FROM nginx:alpine
+  COPY EventRegistrationForm.html /usr/share/nginx/html/
+  EXPOSE 80
+
+ Click on File > Save As. Select the folder containing your program file. Enter the File name as
+ Dockerfile without any extension. Select Save as type as All Files (*.*). Click on Save.
+ Note: Save the file as Dockerfile, not Dockerfile.txt.
+ deployment.yaml: Create the file using Notepad, enter the following code and save it (select All
+ Files). Replace USER with your Docker Hub username.
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+   name: eventreg
+  spec:
+   replicas: 2
+   selector:
+    matchLabels:
+      app: eventreg
+   template:
+    metadata:
+      labels:
+       app: eventreg
+    spec:
+      containers:
+       - name: eventreg
+         image: USER/eventreg:latest
+         ports:
+          - containerPort: 80
+
+ service.yaml: Create the file using Notepad, enter the following code and save it (select All Files).
+  apiVersion: v1
+  kind: Service
+  metadata:
+   name: eventreg-service
+  spec:
+   selector:
+    app: eventreg
+   ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080
+   type: NodePort
+
+ Step 3: Open Command Prompt in the project folder.
+ Step 4: Build the Docker image. Replace USER with your Docker Hub username.
+  docker build -t USER/eventreg:latest .
+
+ Step 5: Log in to Docker Hub. Create a public repository named eventreg if needed.
+  docker login
+
+ Step 6: Push the Docker image to Docker Hub.
+  docker push USER/eventreg:latest
+
+ Step 7: Apply the deployment configuration.
+  kubectl apply -f deployment.yaml
+
+ Step 8: Check whether the pods are running.
+  kubectl get pods
+
+ Step 9: Apply the service configuration.
+  kubectl apply -f service.yaml
+
+ Step 10: Check the service status and port number.
+  kubectl get svc
+
+ Step 11: Open the browser using the NodePort displayed in the output.
+  http://localhost:30080/EventRegistrationForm.html
+
+ Expected Result
+ The registration form is displayed through Kubernetes and the Deployment maintains two replicas.
+ Reference: ALL EXPS pp. 35-37; Adobe pp. 86-87; fixed NodePort example.
+
+ Experiment 26 | Download and install Selenium
+ Aim
+ To install Selenium and configure the WebDriver environment for automated browser testing.
+ Theory
+ Selenium is an automation tool used to control web browsers. WebDriver acts as a bridge
+ between Selenium code and the browser.
+ Procedure and Commands
+ Step 1: Install JDK 17.
+   1. Download and install JDK 17.
+   2. Set the Java environment variables if required.
+   3. Open Command Prompt and verify the installation.
+  java -version
+
+ Displays the installed Java version.
+ Step 2: Install NetBeans IDE 21.
+   1. Download and install NetBeans IDE 21.
+   2. Open NetBeans after installation.
+ Step 3: Download Selenium JAR files.
+   1. Open https://www.selenium.dev/downloads/.
+   2. Download the Selenium Java package.
+   3. Extract the downloaded ZIP file into your working directory.
+ Step 4: Create a Java project.
+   1. Open NetBeans and select File > New Project.
+   2. Choose Java with Ant > Java Application and click Next.
+   3. Enter the project name as FirstSeleniumPro and click Finish.
+ Step 5: Add Selenium JAR files.
+   1. Right-click Libraries in the project and select Add JAR/Folder.
+   2. Open the extracted Selenium folder and select all required JAR files using Ctrl+A.
+   3. Click Open. Add the JAR files in the lib folder as well, if present.
+ Step 6: Download Microsoft Edge WebDriver.
+   1. Check the installed Microsoft Edge browser version.
+   2. Download the matching Edge WebDriver version (msedgedriver.exe).
+   3. Extract msedgedriver.exe into C:/DevOps and add this folder to PATH.
+ Verify Selenium by opening Google
+ Step 7: Verify that JDK 17, the Java project, Selenium JAR files and Edge WebDriver are
+ configured.
+ Step 8: Create a Java class named FirstSeleniumPro (or use the existing class) and enter the
+ program on the next page.
+
+  public class FirstSeleniumPro {
+    public static void main(String[] args) {
+      WebDriver driver = new EdgeDriver();
+  import
+      tryorg.openqa.selenium.WebDriver;
+           {
+  import driver.get("https://www.google.com");
+          org.openqa.selenium.edge.EdgeDriver;
+  public class FirstSeleniumPro { " + driver.getTitle());
+         System.out.println("Title:
+    public
+      } finally { void main(String[] args) {
+            static
+
+      WebDriver
+      }           driver = new EdgeDriver();
+    } driver.get("https://www.google.com");
+  } }
+  }
+ Step 11: Run the program in NetBeans and verify the output.
+ Step
+ Step 12:  Verify
+       9: Run  the that Edgeinopens,
+                   program           printsand
+                               NetBeans     theverify
+                                                page title
+                                                      that and closes.
+                                                           Google  opens in Edge. Close the browser
+ after verification.
+ Expected     Result
+ Edge opensResult
+ Expected  the page, prints its title and closes.
+ Selenium is installed successfully and the Google homepage opens in Edge.
+ Reference: ALL EXPS pp. 38-43; Adobe pp. 88-92
+ Reference: user-provided Selenium setup screenshot; ALL EXPS pp. 38-43; Adobe pp. 88-92.
+
+ Experiment 27 | JavaScript program and testing using
+ Selenium
+ Aim
+ To test a simple JavaScript calculator using Java Selenium WebDriver.
+ Theory
+
+ JavaScript performs calculations on a web page. Selenium WebDriver automates browser
+ actions such as entering values, clicking buttons and verifying results. Java is used to write the
+ test program.
+ Procedure and Commands
+ Step 1: Create a new project folder for the application.
+ Step 2: Create a file named JavaScriptCalculator.html in the project folder.
+ Step 3: Enter the following program in the created file and save it.
+  <!DOCTYPE html>
+  <html>
+  <body>
+  <h2>Simple Calculator</h2>
+  <input type="number" id="a">
+  <input type="number" id="b">
+  <button id="add" onclick="add()">Add</button>
+  <p id="result"></p>
+
+  <script>
+  function add() {
+    let a = Number(document.getElementById("a").value);
+    let b = Number(document.getElementById("b").value);
+    document.getElementById("result").innerHTML = a + b;
+  }
+  </script>
+  </body>
+  </html>
+
+ Step 4: Save the file as JavaScriptCalculator.html in C:/DevOps. In Notepad, select All Files
+ (*.*) when saving.
+
+  </body>
+  </html>
+
+ Step 4: Open the HTML file in a web browser and verify the output.
+ Step 5: Open NetBeans and create a Java project.
+ Step 6: Right-click on Libraries and select Add JAR/Folder.
+ Step 7: Add the required Selenium JAR files to the project.
+ Step 8: Create a Java class named CalculatorTest.
+ Step 9: Enter the following program in the created file and save it.
+ Replace YOUR_FOLDER with the actual folder path, including the drive if needed.
+
+  import org.openqa.selenium.*;
+  import org.openqa.selenium.edge.EdgeDriver;
+
+  public class CalculatorTest {
+    public static void main(String[] args) {
+      WebDriver driver = new EdgeDriver();
+      driver.get("file:///YOUR_FOLDER/JavaScriptCalculator.html");
+
+          driver.findElement(By.id("a")).sendKeys("5");
+          driver.findElement(By.id("b")).sendKeys("3");
+          driver.findElement(By.id("add")).click();
+
+          String result = driver.findElement(By.id("result")).getText();
+          if (result.equals("8"))
+             System.out.println("Test Passed: " + result);
+          else
+             System.out.println("Test Failed");
+
+          driver.quit();
+      }
+  }
+
+ Step 10: Run the program in NetBeans and verify the output.
+ Expected Result
+  Test Passed: 8
+
+ Reference: ALL EXPS pp. 44-49; Adobe pp. 94-96; simplified calculator and Java test.
+
+ Experiment 28 | Test cases for a containerized application
+ using Selenium
+ Aim
+ To test a Docker containerized registration form using Java Selenium WebDriver.
+ Theory
+ Docker runs the HTML form in a container. Selenium checks whether the input fields accept
+ valid data and reject invalid data.
+ Procedure and Commands
+ Step 1: Create a new project folder for the application.
+ Step 2: Create a file named EventRegistrationForm.html using Notepad. Write the following
+ simple HTML code and save the file.
+  <!DOCTYPE html>
+  <html>
+  <body>
+  <h2>Event Registration</h2>
+  <form>
+    Name: <input id="name" required><br><br>
+
+     Phone: <input id="phNo" pattern="[0-9]{10}" required><br><br>
+
+    <button type="submit">Register</button>
+  </form>
+  </body>
+  </html>
+
+ Step 3: Create a file named Dockerfile without an extension using Notepad.
+ - Open Notepad and write the Dockerfile code.
+  FROM nginx:alpine
+  COPY EventRegistrationForm.html /usr/share/nginx/html/index.html
+  EXPOSE 80
+
+ - Click on File > Save As. Select the folder containing your program file.
+ - Enter the File name as Dockerfile without any extension.
+ - Select Save as type as All Files (*.*) and click on Save.
+ Note: Save the file as Dockerfile, not Dockerfile.txt.
+ Step 4: Verify that the Dockerfile is saved in the program folder.
+ Step 5: Start Docker Desktop.
+ Step 6: Open a terminal in the project folder.
+
+ Step 7: Execute the docker build command to create the image.
+  docker build -t event-test-app .
+
+ Step 8: Execute the docker run command to start the container with port mapping. Stop any
+ previous container using port 8082 first.
+  docker run -d --name event-test -p 8082:80 event-test-app
+
+ Step 9: Open http://localhost:8082/ in a web browser and verify the registration form.
+ Step 10: Open the Selenium Java project created in Experiment 26.
+ Step 11: Create a Java class named FormTest.
+ Step 12: Identify the following three test cases for the registration form.
+ TC1: Enter Salman as the name. The field must be valid.
+ TC2: Enter 123 as the phone number. The field must be invalid.
+ TC3: Enter 1234567890 as the phone number. The field must be valid.
+ Note: By.id() selects an input using its ID. The validationMessage property is empty for valid
+ input and contains an error message for invalid input. A test passes when the actual behaviour
+ matches the expected behaviour.
+ Step 13: Enter the following Selenium program in FormTest.java and save it.
+  import org.openqa.selenium.*;
+  import org.openqa.selenium.edge.EdgeDriver;
+
+  public class FormTest {
+    public static void main(String[] args) {
+      WebDriver driver = new EdgeDriver();
+      driver.get("http://localhost:8082/");
+
+       WebElement name = driver.findElement(By.id("name"));
+       WebElement phone = driver.findElement(By.id("phNo"));
+
+       // TC1: Valid name
+       name.sendKeys("Salman");
+       if (name.getDomProperty("validationMessage").isEmpty())
+          System.out.println("TC1: Passed");
+       else
+          System.out.println("TC1: Failed");
+
+ Continue in the same FormTest.java file:
+
+          // TC2: Invalid phone number
+          phone.sendKeys("123");
+          if (!phone.getDomProperty("validationMessage").isEmpty())
+             System.out.println("TC2: Passed");
+          else
+             System.out.println("TC2: Failed");
+
+          // TC3: Valid phone number
+          phone.clear();
+          phone.sendKeys("1234567890");
+          if (phone.getDomProperty("validationMessage").isEmpty())
+             System.out.println("TC3: Passed");
+          else
+             System.out.println("TC3: Failed");
+
+          driver.quit();
+      }
+  }
+
+ Step 14: Run the program in NetBeans and verify the output.
+ Step 15: Check that all three test cases pass in the output window.
+ Expected Result
+  TC1: Passed
+  TC2: Passed
+  TC3: Passed
+
+ TC2 passes because the browser correctly rejects the invalid phone number. These are
+ individual field validation tests, not complete registration submission tests.
+ Reference: ALL EXPS pp. 50-53; Adobe p. 93; simplified HTML and Java field-validation tests.
